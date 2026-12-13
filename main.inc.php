@@ -3,13 +3,16 @@
 Plugin Name: ip_location
 Version: auto
 Description: Log des visites des guests avec géolocalisation IP + traitement htaccess
-Plugin URI: https://piwigo.org/ext/extension_view.php?eid=1068
-Author: Charles69 
+Plugin URI:
+Author: klaoun2
 Has Settings: webmaster
 */
 
 // Versions
 /*
+    version 3.1b - 13/1/2026
+        optimisation interclassement
+
     version 3.0b - 27/11/2026
         regroupement de v3.0a.1 à v3.0a.3
 
