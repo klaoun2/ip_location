@@ -3,18 +3,17 @@
 Plugin Name: ip_location
 Version: auto
 Description: Log des visites des guests avec géolocalisation IP + traitement htaccess
-Plugin URI: 
-Author: klaoun2
+Plugin URI: https://piwigo.org/ext/extension_view.php?eid=1068
+Author: Charles69 
 Has Settings: webmaster
 */
 
 // Versions
 /*
-    version 3.1 - 27/11/2026
-    changement TYPE MyISAM
-    suppression interclassement
-	
-	version 3.0.1 - 27/11/2026
+    version 3.0b - 27/11/2026
+        regroupement de v3.0a.1 à v3.0a.3
+
+    version 3.0a.3 - 27/11/2026
         Configuration : liste des IP bloquées automatiquement paginée par 100, côté
         serveur. Elle était écrite en entière dans la page, avec un formulaire par IP :
         1 185 IP = 660 Ko de HTML (page de 840 Ko), plus de 10 Mo chez un testeur à
@@ -23,7 +22,7 @@ Has Settings: webmaster
         Précédentes / Suivantes, un seul formulaire « Débloquer » par page ; après un
         déblocage, retour à la même page de la même recherche.
 
-    version 3.0.1 - 27/11/2026
+    version 3.0a.2 - 27/11/2026
         Configuration : un changement fait juste après l'ouverture de la page (ex. statut
         d'un robot) laissait « Enregistrer » grisé. La page fait plusieurs centaines de Ko
         (liste des IP bloquées automatiquement) : le navigateur affiche les blocs du haut
@@ -32,7 +31,7 @@ Has Settings: webmaster
         le bouton si besoin, et recolore les statuts des robots déjà changés. Couvre aussi
         les choix non enregistrés que le navigateur remet en place (Précédent).
 
-    version 3.0.1 - 27/11/2026
+    version 3.0a.1 - 27/11/2026
         Lenteur de la page Configuration quand le bloc Robots est actif (testeur sur un
         vieux NAS 32 bits : 1 min 06 avec Robots, 16 s sans, 159 000 accès) : les
         conditions « robot autorisé » et « robot bloqué » faisaient un LIKE '%…%' par
@@ -44,6 +43,10 @@ Has Settings: webmaster
         - Journal (compteurs, liste, export CSV) : 2 s -> 0,75 s par affichage.
         - Affichage identique avant/après sur 15 vues (Réglages et Journal filtré).
         La classification en arrière-plan garde la forme LIKE (aucune page ne l'attend).
+
+    version 3.0a - 24/11/2026
+        regroupement de v3.0.1
+        diffusion privée aux testeurs
 
     version 3.0.1 - 24/11/2026
         Lenteur de la page d'administration sur un gros journal (signalée par deux
@@ -71,6 +74,7 @@ Has Settings: webmaster
         Compteurs et lignes identiques (19 combinaisons de filtres comparées).
 
     version 3.0 - 17/11/2026
+        regroupement de v2.9.1 à v2.9.4
         pour publication sur PEM
 
     version 2.9.4 - 17/11/2026
@@ -119,6 +123,7 @@ Has Settings: webmaster
         sur les vraies valeurs.
 
     version 2.9 - 10/11/2026
+        regroupement de v2.8c.1 à v2.8c.4
         pour publication sur PEM
 
     version 2.8c.4 - 10/11/2026
@@ -162,6 +167,7 @@ Has Settings: webmaster
         tout visiteur qui n'ouvre pas le diaporama.
 
     version 2.8c - 01/11/2026
+    regroupement de v2.8b.1 et v2.8b.2
     publication sur PEM
 
     version 2.8b.2 - 01/11/2026
@@ -178,6 +184,7 @@ Has Settings: webmaster
         Aucune IP ni liste blanche en clair (nombre d'entrées seulement).
 
     version 2.8b - 21/10/2026
+    regroupement de v2.8a.1
     publication sur PEM
 
     version 2.8a.1 - 21/10/2026
@@ -190,6 +197,7 @@ Has Settings: webmaster
         Aide et texte d'exemple du champ mis à jour (FR/EN).
 
     version 2.8a - 15/10/2026
+    regroupement de v2.8.1 à v2.8.3
     publication sur PEM
     
     version 2.8.3 - 15/10/2026
@@ -209,6 +217,7 @@ Has Settings: webmaster
         enregistrée avec le bloc, par le bouton « Enregistrer » du pied de carte.
 
     version 2.8 - 06/10/2026
+        regroupement des 2.7e.1 à 2.7e.5
         pour publication sur PEM
     
     version 2.7e.5 - 06/10/2026
@@ -289,6 +298,7 @@ Has Settings: webmaster
         manuel (« Adresse invalide »).
 
     version 2.7d - 01/10/2026
+        regroupement de v2.7c.1 et v2.7c.2
         pour publication sur PEM
 
     version 2.7c.2 - 01/10/2026
@@ -321,6 +331,7 @@ Has Settings: webmaster
         avec n'importe quelle autre page de la même IP à ± 30 min, pas seulement l'accueil.
 
     version 2.7c - 27/09/2026
+        Regroupement de v2.7b.1 à v2.7b.3
         pour publication sur PEM
 
     version 2.7b.3 - 27/09/2026
@@ -363,6 +374,7 @@ Has Settings: webmaster
         bloqué ? » pour une IP qui n'est pas revenue. Explication ajoutée dans l'Aide.
 
     version 2.7b - 26/09/2026
+        regroupement de v2.7a.1 à v2.7a.7 
         pour publication sur PEM
 
     version 2.7a.7 - 26/09/2026
@@ -473,6 +485,7 @@ Has Settings: webmaster
         Filtre pays des téléchargements : même liste déroulante pour les pays autorisés.
 
     version 2.7 - 24/09/2026
+         intégration des v2.6.1 à 2.6.13
          pour publication sur PEM    
 
     version 2.6.13 - 24/09/2026
@@ -633,6 +646,7 @@ Has Settings: webmaster
         pour une copie de fichiers sans passer par la mise à jour Piwigo)
 
     version 2.6 - 23/09/2026
+        intégration des versions 2.5.1 à 2.5.5
         pour diffusion PEM
 
     version 2.5.5 - 23/09/2026
@@ -4005,3 +4019,4 @@ SELECT COUNT(*) FROM ' . $prefixeTable . 'ip_location_log
 
     return false;
 }
+
